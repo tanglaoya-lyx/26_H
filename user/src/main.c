@@ -12,7 +12,7 @@
 #include "TB6612.h"
 #include "TIM.h"
 #include "vofa.h"
-//#include "42BL.h"
+#include "42BL.h"
 static volatile int g_motor_active = 0;     // 1=PID控制，0=电机失能（由中断检查）
 int start_flag = 0;         //开始功能标志位
 int running_flag = 0;       //运行标志位
