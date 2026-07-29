@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git checkout *)",
+      "Bash(git add *)",
+      "Bash(git push *)",
+      "Read(//d/AAA__Workspace/CCS/proj0/empty_LP_MSPM0G3507_nortos_ticlang/**)"
+    ]
+  }
+}

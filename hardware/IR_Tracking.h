@@ -43,5 +43,6 @@ extern int   out;                /* PID 输出 */
 /* ==================== 对外接口函数 ==================== */
 void Irtracking_Init(void);      /* 初始化8路GPIO为浮空输入 */
 int  Track_GetError(void);       /* 查表获取偏差值，范围 -7 ~ +7 */
+int  Black_Check(void);    /* 交叉对检测：(1,4)/(2,5)/(3,6)/(4,8)任一同时黑线→1 */
 
 #endif
