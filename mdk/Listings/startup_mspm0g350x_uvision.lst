@@ -395,12 +395,12 @@ ARM Macro Assembler    Page 7
 
 
               00000000 
-Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M0+ --depend=.\o
-bjects\startup_mspm0g350x_uvision.d -o.\objects\startup_mspm0g350x_uvision.o -I
-..\hardware -I"D:\MSPM0G3507-project\1-1 -²¹È«pid\hardware" --predefine="__UVIS
-ION_VERSION SETA 537" --predefine="__MSPM0G3507__ SETA 1" --list=.\listings\sta
-rtup_mspm0g350x_uvision.lst ..\libraries\sdk\ti_config\startup_mspm0g350x_uvisi
-on.s
+Command Line: --debug --xref --diag_suppress=9931,A1950W --cpu=Cortex-M0+ --dep
+end=.\objects\startup_mspm0g350x_uvision.d -o.\objects\startup_mspm0g350x_uvisi
+on.o -I..\hardware -I"D:\MSPM0G3507-project\1-1 -è¡¥å…¨pid\hardware" --predefin
+e="__EVAL SETA 1" --predefine="__UVISION_VERSION SETA 543" --predefine="__MSPM0
+G3507__ SETA 1" --list=.\listings\startup_mspm0g350x_uvision.lst ..\libraries\s
+dk\ti_config\startup_mspm0g350x_uvision.s
 
 
 
@@ -1024,4 +1024,4 @@ Symbol: __use_two_region_memory
       None
 Comment: __use_two_region_memory unused
 2 symbols
-384 symbols in table
+385 symbols in table

@@ -4,12 +4,13 @@
 ********************************************************************************************************************/
 
 #include "isr.h"
+#include "42BL.h"
 
 // ---- PIT 定时中断 ----
 void TIMA0_IRQHandler(void) { pit_callback_list[0](0, pit_callback_ptr_list[0]); }
 void TIMA1_IRQHandler(void) { pit_callback_list[1](0, pit_callback_ptr_list[1]); }
 void TIMG0_IRQHandler(void) { pit_callback_list[2](0, pit_callback_ptr_list[2]); }
-void TIMG6_IRQHandler(void) { pit_callback_list[3](0, pit_callback_ptr_list[3]); }
+void TIMG6_IRQHandler(void) { if (pit_callback_list[3]) pit_callback_list[3](0, pit_callback_ptr_list[3]); StepMotor_TIM_ISR(); }
 void TIMG7_IRQHandler(void) { pit_callback_list[4](0, pit_callback_ptr_list[4]); }
 void TIMG8_IRQHandler(void) { pit_callback_list[5](0, pit_callback_ptr_list[5]); }
 void TIMG12_IRQHandler(void) { pit_callback_list[6](0, pit_callback_ptr_list[6]); }

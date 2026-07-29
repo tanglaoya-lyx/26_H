@@ -46,10 +46,9 @@ void DL_Common_delayCycles(uint32_t cycles)
      * +2 cycles for exit, -1 cycle for a shorter loop cycle on the last loop,
      * -1 for this instruction */
 
+#if defined(__GNUC__) || defined(__clang__)
     __asm volatile(
-#ifdef __GNUC__
         ".syntax unified\n\t"
-#endif
         "SUBS %0, %[numCycles], #2; \n"
         "%=: \n\t"
         "SUBS %0, %0, #4; \n\t"
@@ -58,4 +57,15 @@ void DL_Common_delayCycles(uint32_t cycles)
         /* Return: 2 cycles */
         : "=&r"(scratch)
         : [ numCycles ] "r"(cycles));
+#elif defined(__CC_ARM) || defined(__TI_COMPILER_VERSION__) || defined(__IAR_SYSTEMS_ICC__)
+    if (cycles > 2) {
+        cycles -= 2;
+    } else {
+        return;
+    }
+    do {
+        cycles -= 4;
+        __nop();
+    } while ((int32_t)cycles > 0);
+#endif
 }

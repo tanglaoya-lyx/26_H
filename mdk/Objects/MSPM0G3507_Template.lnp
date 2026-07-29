@@ -13,6 +13,7 @@
 ".\objects\icm42688.o"
 ".\objects\nrf24l01.o"
 ".\objects\hc12.o"
+".\objects\42bl.o"
 ".\objects\main.o"
 ".\objects\isr.o"
 ".\objects\zf_common_clock.o"

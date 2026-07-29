@@ -3,47 +3,116 @@
 <pre>
 <h1>µVision Build Log</h1>
 <h2>Tool Versions:</h2>
-IDE-Version: ¦ÌVision V5.37.0.0
-Copyright (C) 2022 ARM Ltd and ARM Germany GmbH. All rights reserved.
-License Information: sf LENOVO, sfes, LIC=LSNXV-PW23L-EV11R-KNGTU-RD7AJ-VMK6U
+IDE-Version: ÂµVision V5.43.1.0
+Copyright (C) 2025 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: 1 481717091@qq.com, 1, LIC=----
  
 Tool Versions:
-Toolchain:       MDK-ARM Plus  Version: 5.37.0.0
-Toolchain Path:  D:\keil_v5\ARM\ARMCLANG\Bin
-C Compiler:      ArmClang.exe V6.18
-Assembler:       Armasm.exe V6.18
-Linker/Locator:  ArmLink.exe V6.18
-Library Manager: ArmAr.exe V6.18
-Hex Converter:   FromElf.exe V6.18
-CPU DLL:         SARMCM3.DLL V5.37.0.0
+Toolchain:       MDK-Lite  Version: 5.43.0.0
+Toolchain Path:  C:\Users\48171\AppData\Local\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.24
+Assembler:       Armasm.exe V6.24
+Linker/Locator:  ArmLink.exe V6.24
+Library Manager: ArmAr.exe V6.24
+Hex Converter:   FromElf.exe V6.24
+CPU DLL:         SARMCM3.DLL V5.43.0.0
 Dialog DLL:      DARMCM1.DLL V1.19.6.0
-Target DLL:      Segger\JL2CM3.dll V2.99.42.0
+Target DLL:      Segger\JL2CM3.dll V2.99.45.0
 Dialog DLL:      TARMCM1.DLL V1.14.6.0
  
 <h2>Project:</h2>
-D:\MSPM0G3507-project\26_H\mdk\MSPM0G3507_Template.uvprojx
-Project File Date:  07/27/2026
+D:\AAA__Workspace\Keil\26_H\26_H\mdk\MSPM0G3507_Template.uvprojx
+Project File Date:  07/29/2026
 
 <h2>Output:</h2>
-*** Using Compiler 'V6.18', folder: 'D:\keil_v5\ARM\ARMCLANG\Bin'
+*** Using Compiler 'V6.24', folder: 'C:\Users\48171\AppData\Local\Keil_v5\ARM\ARMCLANG\Bin'
 Build target 'MSPM0G3507_Template'
-compiling IR_Tracking.c...
-linking...
-Program Size: Code=28640 RO-data=3028 RW-data=232 ZI-data=5648  
-FromELF: creating hex file...
-".\Objects\MSPM0G3507_Template.axf" - 0 Error(s), 0 Warning(s).
+ArmClang.exe: error: no such file or directory: '../../OLED/OLED.c'
+ArmClang.exe: error: no input files
+compiling OLED.c...
+warning: unknown warning option '-Wno-reserved-identifier'; did you mean '-Wno-reserved-id-macro'? [-Wunknown-warning-option]
+../libraries/sdk/ti/driverlib/dl_flashctl.c(60): error: "Compiler not supported for this function"
+#error "Compiler not supported for this function"
+ ^
+../libraries/sdk/ti/driverlib/dl_flashctl.c(62): error: unknown type name 'RAMFUNC'
+RAMFUNC static DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_executeCommandFromRAM(
+^
+../libraries/sdk/ti/driverlib/dl_flashctl.c(62): error: expected identifier or '('
+RAMFUNC static DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_executeCommandFromRAM(
+        ^
+1 warning and 3 errors generated.
+compiling dl_flashctl.c...
+warning: unknown warning option '-Wno-reserved-identifier'; did you mean '-Wno-reserved-id-macro'? [-Wunknown-warning-option]
+../libraries/sdk/ti_config/ti_msp_dl_config.c(47): error: unknown type name 'SYSCONFIG_WEAK'
+SYSCONFIG_WEAK void SYSCFG_DL_init(void)
+^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(47): error: expected identifier or '('
+SYSCONFIG_WEAK void SYSCFG_DL_init(void)
+               ^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(58): error: unknown type name 'SYSCONFIG_WEAK'
+SYSCONFIG_WEAK void SYSCFG_DL_initPower(void)
+^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(58): error: expected identifier or '('
+SYSCONFIG_WEAK void SYSCFG_DL_initPower(void)
+               ^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(72): error: unknown type name 'SYSCONFIG_WEAK'
+SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
+^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(72): error: expected identifier or '('
+SYSCONFIG_WEAK void SYSCFG_DL_GPIO_init(void)
+               ^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(112): error: unknown type name 'SYSCONFIG_WEAK'
+SYSCONFIG_WEAK bool SYSCFG_DL_SYSCTL_SYSPLL_init(void)
+^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(112): error: expected identifier or '('
+SYSCONFIG_WEAK bool SYSCFG_DL_SYSCTL_SYSPLL_init(void)
+               ^
+C:\Users\48171\AppData\Local\Keil_v5\ARM\ARMCLANG\Bin\..\include\stdbool.h(15): note: expanded from macro 'bool'
+    #define bool _Bool
+                 ^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(161): error: unknown type name 'SYSCONFIG_WEAK'
+SYSCONFIG_WEAK void SYSCFG_DL_SYSCTL_init(void)
+^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(161): error: expected identifier or '('
+SYSCONFIG_WEAK void SYSCFG_DL_SYSCTL_init(void)
+               ^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(202): error: unknown type name 'SYSCONFIG_WEAK'
+SYSCONFIG_WEAK void SYSCFG_DL_SYSCTL_CLK_init(void) {
+^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(202): error: expected identifier or '('
+SYSCONFIG_WEAK void SYSCFG_DL_SYSCTL_CLK_init(void) {
+               ^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(227): error: unknown type name 'SYSCONFIG_WEAK'
+SYSCONFIG_WEAK void SYSCFG_DL_VREF_init(void) {
+^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(227): error: expected identifier or '('
+SYSCONFIG_WEAK void SYSCFG_DL_VREF_init(void) {
+               ^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(233): error: unknown type name 'SYSCONFIG_WEAK'
+SYSCONFIG_WEAK void SYSCFG_DL_SYSTICK_init(void)
+^
+../libraries/sdk/ti_config/ti_msp_dl_config.c(233): error: expected identifier or '('
+SYSCONFIG_WEAK void SYSCFG_DL_SYSTICK_init(void)
+               ^
+1 warning and 16 errors generated.
+compiling ti_msp_dl_config.c...
+warning: unknown warning option '-Wno-reserved-identifier'; did you mean '-Wno-reserved-id-macro'? [-Wunknown-warning-option]
+1 warning generated.
+compiling Key.c...
+".\Objects\MSPM0G3507_Template.axf" - 21 Error(s), 3 Warning(s).
 
 <h2>Software Packages used:</h2>
 
 Package Vendor: TexasInstruments
                 https://software-dl.ti.com/msp430/esd/MSPM0-CMSIS/MSPM0G1X0X_G3X0X/latest/exports/TexasInstruments.MSPM0G1X0X_G3X0X_DFP.1.3.1.pack
-                TexasInstruments.MSPM0G1X0X_G3X0X_DFP.1.3.1
+                TexasInstruments::MSPM0G1X0X_G3X0X_DFP@1.3.1
                 Device Family Pack for Texas Instruments MSPM0G1X0X_G3X0X Series
 
 <h2>Collection of Component include folders:</h2>
 
 <h2>Collection of Component Files used:</h2>
-Build Time Elapsed:  00:00:01
+Target not created.
+Build Time Elapsed:  00:00:02
 </pre>
 </body>
 </html>

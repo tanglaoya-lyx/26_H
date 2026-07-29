@@ -52,7 +52,7 @@ static void DL_FlashCTL_programMemory64Config(FLASHCTL_Regs *flashctl,
 #if defined(__ti_version__) || defined(__TI_COMPILER_VERSION__)
 #define RAMFUNC \
     __attribute__((section(".TI.ramfunc"))) __attribute__((noinline))
-#elif defined(__GNUC__)
+#elif defined(__GNUC__) || defined(__clang__) || defined(__CC_ARM)
 #define RAMFUNC __attribute__((section(".ramfunc"))) __attribute__((noinline))
 #elif defined(__IAR_SYSTEMS_ICC__)
 #define RAMFUNC __ramfunc __attribute__((noinline))

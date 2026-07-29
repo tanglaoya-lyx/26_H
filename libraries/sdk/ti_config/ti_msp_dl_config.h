@@ -47,7 +47,7 @@
 #define SYSCONFIG_WEAK __attribute__((weak))
 #elif defined(__IAR_SYSTEMS_ICC__)
 #define SYSCONFIG_WEAK __weak
-#elif defined(__GNUC__)
+#elif defined(__GNUC__) || defined(__clang__) || defined(__CC_ARM)
 #define SYSCONFIG_WEAK __attribute__((weak))
 #endif
 
