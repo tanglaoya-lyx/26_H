@@ -11,21 +11,21 @@
 
 /* ==================== 传感器读取宏（与 .h 保持一致） ==================== */
 #define x1   gpio_get_level(B25) 
-#define x2   gpio_get_level(B14)
-#define x3   gpio_get_level(B21) 
-#define x4   gpio_get_level(B27) 
-#define x5   gpio_get_level(B23) 
-#define x6   gpio_get_level(B13)  
-#define x7   gpio_get_level(B12)  
-#define x8   gpio_get_level(B5) 
+#define x2   gpio_get_level(B18)
+#define x3   gpio_get_level(B22) 
+#define x4   gpio_get_level(A30) 
+#define x5   gpio_get_level(B0) 
+#define x6   gpio_get_level(B1)  
+#define x7   gpio_get_level(B10)  
+#define x8   gpio_get_level(B14) 
 
 /* ==================== PID 控制变量定义 ==================== */
 int   out;
 int   error      = 0;
 int   last_error = 0;
-float Kp         = 7;                       /* 比例系数，根据实际赛道调整 */
+float Kp         = 28;                       /* 比例系数，根据实际赛道调整 */
 float Kd         = 2;                       /* 微分系数 */
-int   base_speed = 45;                      /* 基础速度(TIM占空比) */
+int   base_speed = 2000;                      /* 基础速度(TIM占空比) */
 int   left_speed, right_speed;
 
 /*********************************************************************************************************************
@@ -45,7 +45,7 @@ void Irtracking_Init(void)
     gpio_init(B10,  GPI, 0, GPI_FLOATING_IN);    /* X7: PB1  */
     gpio_init(B14, GPI, 0, GPI_FLOATING_IN);    /* X8: PB10 */
 
-    gpio_init(30, GPI, 0, GPI_FLOATING_IN);    /* X5: PA30 */
+    gpio_init(A30, GPI, 0, GPI_FLOATING_IN);    /* X5: PA30 */
 
 }
 
@@ -62,32 +62,32 @@ void Irtracking_Init(void)
  ********************************************************************************************************************/
 int Track_GetError(void)
 {
-    if      (x1==0 && x2==1 && x3==1 && x4==1 && x5==1 && x6==1 && x7==1 && x8==1) { error =  7; }
-    else if (x1==0 && x2==0 && x3==1 && x4==1 && x5==1 && x6==1 && x7==1 && x8==1) { error =  7; }
-    else if (x1==1 && x2==0 && x3==1 && x4==1 && x5==1 && x6==1 && x7==1 && x8==1) { error =  2; }
-    else if (x1==1 && x2==0 && x3==0 && x4==1 && x5==1 && x6==1 && x7==1 && x8==1) { error =  2; }
-    else if (x1==1 && x2==1 && x3==0 && x4==1 && x5==1 && x6==1 && x7==1 && x8==1) { error =  2; }
-    else if (x1==1 && x2==1 && x3==0 && x4==0 && x5==1 && x6==1 && x7==1 && x8==1) { error =  2; }
-    else if (x1==1 && x2==1 && x3==1 && x4==0 && x5==1 && x6==1 && x7==1 && x8==1) { error =  1; }
+    if      (x1==0 && x2==1 && x3==1 && x4==1 && x5==1 && x6==1 && x7==1 && x8==1) { error =  70; }
+    else if (x1==0 && x2==0 && x3==1 && x4==1 && x5==1 && x6==1 && x7==1 && x8==1) { error =  70; }
+    else if (x1==1 && x2==0 && x3==1 && x4==1 && x5==1 && x6==1 && x7==1 && x8==1) { error =  20; }
+    else if (x1==1 && x2==0 && x3==0 && x4==1 && x5==1 && x6==1 && x7==1 && x8==1) { error =  20; }
+    else if (x1==1 && x2==1 && x3==0 && x4==1 && x5==1 && x6==1 && x7==1 && x8==1) { error =  20; }
+    else if (x1==1 && x2==1 && x3==0 && x4==0 && x5==1 && x6==1 && x7==1 && x8==1) { error =  20; }
+    else if (x1==1 && x2==1 && x3==1 && x4==0 && x5==1 && x6==1 && x7==1 && x8==1) { error =  10; }
     else if (x1==1 && x2==1 && x3==1 && x4==0 && x5==0 && x6==1 && x7==1 && x8==1) { error =  0; }
-    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==0 && x6==1 && x7==1 && x8==1) { error = -1; }
-    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==0 && x6==0 && x7==1 && x8==1) { error = -2; }
-    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==1 && x6==0 && x7==1 && x8==1) { error = -2; }
-    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==1 && x6==0 && x7==0 && x8==1) { error = -5; }
-    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==1 && x6==1 && x7==0 && x8==1) { error = -5; }
-    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==1 && x6==1 && x7==0 && x8==0) { error = -7; }
-    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==1 && x6==1 && x7==1 && x8==0) { error = -7; }
+    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==0 && x6==1 && x7==1 && x8==1) { error = -10; }
+    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==0 && x6==0 && x7==1 && x8==1) { error = -20; }
+    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==1 && x6==0 && x7==1 && x8==1) { error = -20; }
+    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==1 && x6==0 && x7==0 && x8==1) { error = -50; }
+    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==1 && x6==1 && x7==0 && x8==1) { error = -50; }
+    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==1 && x6==1 && x7==0 && x8==0) { error = -70; }
+    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==1 && x6==1 && x7==1 && x8==0) { error = -70; }
 
     /* 宽线/异常情况 */
-    else if (x1==1 && x2==1 && x3==1 && x4==0 && x5==0 && x6==0 && x7==0 && x8==0) { error = -7; }
-    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==0 && x6==0 && x7==0 && x8==0) { error = -7; }
-    else if (x1==1 && x2==1 && x3==1 && x4==0 && x5==0 && x6==0 && x7==1 && x8==1) { error = -7; }
-    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==0 && x6==0 && x7==0 && x8==1) { error = -7; }
+    else if (x1==1 && x2==1 && x3==1 && x4==0 && x5==0 && x6==0 && x7==0 && x8==0) { error = -70; }
+    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==0 && x6==0 && x7==0 && x8==0) { error = -70; }
+    else if (x1==1 && x2==1 && x3==1 && x4==0 && x5==0 && x6==0 && x7==1 && x8==1) { error = -70; }
+    else if (x1==1 && x2==1 && x3==1 && x4==1 && x5==0 && x6==0 && x7==0 && x8==1) { error = -70; }
 
-    else if (x1==0 && x2==0 && x3==0 && x4==0 && x5==0 && x6==1 && x7==1 && x8==1) { error =  7; }
-    else if (x1==0 && x2==0 && x3==0 && x4==0 && x5==1 && x6==1 && x7==1 && x8==1) { error =  7; }
-    else if (x1==1 && x2==1 && x3==0 && x4==0 && x5==0 && x6==1 && x7==1 && x8==1) { error =  7; }
-    else if (x1==1 && x2==0 && x3==0 && x4==0 && x5==1 && x6==1 && x7==1 && x8==1) { error =  7; }
+    else if (x1==0 && x2==0 && x3==0 && x4==0 && x5==0 && x6==1 && x7==1 && x8==1) { error =  70; }
+    else if (x1==0 && x2==0 && x3==0 && x4==0 && x5==1 && x6==1 && x7==1 && x8==1) { error =  70; }
+    else if (x1==1 && x2==1 && x3==0 && x4==0 && x5==0 && x6==1 && x7==1 && x8==1) { error =  70; }
+    else if (x1==1 && x2==0 && x3==0 && x4==0 && x5==1 && x6==1 && x7==1 && x8==1) { error =  70; }
 
     /* 全白(丢线)或全黑(异常) — 保持上一次偏差 */
     else if (x1==0 && x2==0 && x3==0 && x4==0 && x5==0 && x6==0 && x7==0 && x8==0) { error =  0; }

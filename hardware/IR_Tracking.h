@@ -29,15 +29,6 @@
 /* ==================== 传感器读取宏 ====================
  * 用法同 STM32 版：expired(x1==0) 表示 X1 检测到黑线（低有效）
  * 若模块为高有效，将宏中的 ==0 改为 !=0 即可 */
-#define x1   DL_GPIO_readPins(GPIOB, DL_GPIO_PIN_25)   /* PB25 */
-#define x2   DL_GPIO_readPins(GPIOA, DL_GPIO_PIN_18)   /* PA18 */
-#define x3   DL_GPIO_readPins(GPIOB, DL_GPIO_PIN_21)   /* PB21 */
-#define x4   DL_GPIO_readPins(GPIOB, DL_GPIO_PIN_22)   /* PB22 */
-#define x5   DL_GPIO_readPins(GPIOA, DL_GPIO_PIN_30)   /* PA30 */
-#define x6   DL_GPIO_readPins(GPIOB, DL_GPIO_PIN_0)    /* PB0  */
-#define x7   DL_GPIO_readPins(GPIOB, DL_GPIO_PIN_1)    /* PB1  */
-#define x8   DL_GPIO_readPins(GPIOB, DL_GPIO_PIN_10)   /* PB10 */
-
 
 /* ==================== PID 控制变量（供 Move 模块使用） ==================== */
 extern int   error;              /* 当前偏差 */

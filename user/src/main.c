@@ -41,15 +41,39 @@ int main(void)
     NRF24L01_TXMode();
     HC12_Init();
     Irtracking_Init();
+    Motor_Init();
 
     pit_ms_init(PIT_TIM_G12, 10, SysTick_10ms_Callback, NULL);
 
     system_delay_ms(100);
 
+    OLED_Init();
+
     uint8_t last_state = 0;  /* 上次发送的状态，初始未按下 */
 
     while (1)
     {
+        uint8_t x1=gpio_get_level(B25);
+        uint8_t x2=gpio_get_level(B18);
+        uint8_t x3=gpio_get_level(B22);
+        uint8_t x4=gpio_get_level(A30);
+        uint8_t x5=gpio_get_level(B0);
+        uint8_t x6=gpio_get_level(B1);
+        uint8_t x7=gpio_get_level(B10);
+        uint8_t x8=gpio_get_level(B14);
+
+
+        OLED_ShowSignedNum(2,1,error,4);//循迹误差显示
+        OLED_ShowNum(1,1,x1,1);
+        OLED_ShowNum(1,2,x2,1);                   OLED_ShowNum(1,1,x1,1);
+        OLED_ShowNum(1,3,x3,1);
+        OLED_ShowNum(1,4,x4,1);
+        OLED_ShowNum(1,5,x5,1);
+        OLED_ShowNum(1,6,x6,1);
+        OLED_ShowNum(1,7,x7,1);
+        OLED_ShowNum(1,8,x8,1);
+
+
              //按键使能电机
               if (gpio_get_level(B21) == 0 )
       {
