@@ -73,7 +73,7 @@ void Motor_SetSpeed(int16 speed1, int16 speed2)
  * 返 回 值：int16 编码器计数值，正交模式自动处理方向
  * 说    明：读取 TIMG12 编码器计数值，不清零
  ********************************************************************************************************************/
-int16 Motor1_GetPosition(void)
+int32 Motor1_GetPosition(void)
 {
     return TIM_Encoder12_GetCount();
 }
@@ -83,7 +83,7 @@ int16 Motor1_GetPosition(void)
  * 功    能：读取 Motor2 编码器当前计数值（位置）
  * 返 回 值：int16 编码器计数值
  ********************************************************************************************************************/
-int16 Motor2_GetPosition(void)
+int32 Motor2_GetPosition(void)
 {
     return TIM_Encoder8_GetCount();
 }
@@ -113,7 +113,7 @@ void Motor2_ClearPosition(void)
  * 使用场景：在周期中断中调用（如5ms定时），增量 = 编码器线数 × 转速比例
  *          可用于速度环反馈
  ********************************************************************************************************************/
-int16 Motor1_GetSpeed(void)
+int32 Motor1_GetSpeed(void)
 {
     return TIM_Encoder12_GetDelta();
 }
@@ -123,7 +123,7 @@ int16 Motor1_GetSpeed(void)
  * 功    能：读取 Motor2 编码器增量（自上次调用后的脉冲变化量）
  * 返 回 值：int16 脉冲增量
  ********************************************************************************************************************/
-int16 Motor2_GetSpeed(void)
+int32 Motor2_GetSpeed(void)
 {
     return TIM_Encoder8_GetDelta();
 }

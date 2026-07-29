@@ -37,10 +37,10 @@ float Encoder2_Kd = 0.00f;
 
 /* ==================== PID 内部状态（静态变量，不暴露） ==================== */
 static float  E1_Integral  = 0.0f;   /* Encoder1 积分累加 */
-static int16  E1_LastPos   = 0;      /* Encoder1 上次位置（微分用） */
+static int32  E1_LastPos   = 0;      /* Encoder1 上次位置（微分用） */
 
 static float  E2_Integral  = 0.0f;   /* Encoder2 积分累加 */
-static int16  E2_LastPos   = 0;      /* Encoder2 上次位置（微分用） */
+static int32  E2_LastPos   = 0;      /* Encoder2 上次位置（微分用） */
 
 /* ============================================================================
  * Encoder_ClearAll — 两路编码器同时清零（位置环启动前调用）
@@ -73,7 +73,7 @@ int16 Encoder1_PosPID(int32 target_pos)
     float  output;          /* PID 输出 */
 
     /* ---- 1. 读取当前位置 ---- */
-    current_pos = (int32)Motor1_GetPosition();
+    current_pos = Motor1_GetPosition();
 
     /* ---- 2. 计算偏差 ---- */
     error = target_pos - current_pos;
@@ -93,7 +93,7 @@ int16 Encoder1_PosPID(int32 target_pos)
 
     /* ---- 5. 微分项（基于位置变化率，增加阻尼）---- */
     d_term = Encoder1_Kd * (float)(current_pos - E1_LastPos);
-    E1_LastPos = (int16)current_pos;
+    E1_LastPos = current_pos;
 
     /* ---- 6. 合成输出并限幅 ---- */
     output = p_term + i_term - d_term;
@@ -128,7 +128,7 @@ int16 Encoder2_PosPID(int32 target_pos)
     float  d_term;
     float  output;
 
-    current_pos = (int32)Motor2_GetPosition();
+    current_pos = Motor2_GetPosition();
     error = target_pos - current_pos;
 
     p_term = Encoder2_Kp * (float)error;
@@ -143,7 +143,7 @@ int16 Encoder2_PosPID(int32 target_pos)
     i_term = E2_Integral;
 
     d_term = Encoder2_Kd * (float)(current_pos - E2_LastPos);
-    E2_LastPos = (int16)current_pos;
+    E2_LastPos = current_pos;
 
     output = p_term + i_term - d_term;
     if (output > POS_PID_OUT_MAX) {

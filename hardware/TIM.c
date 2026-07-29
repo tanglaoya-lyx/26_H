@@ -19,11 +19,11 @@
 #include "zf_common_headfile.h"
 
 /* ==================== Motor1 软件编码器 ==================== */
-static volatile int16  s_encoder12_count = 0;  /* 软件计数器（EXIT ISR 中修改，主循环只读） */
-static          int16  s_encoder12_last  = 0;  /* 增量基准 */
+static volatile int32  s_encoder12_count = 0;  /* 软件计数器（EXIT ISR 中修改，主循环只读） */
+static          int32  s_encoder12_last  = 0;  /* 增量基准 */
 
 /* ==================== Motor2 硬件编码器 (TIMG8) ==================== */
-static int16 s_encoder8_last = 0;
+static int32 s_encoder8_last = 0;
 
 /* ==================== Motor1 EXTI 回调：A 相双边沿触发 ==================== */
 static void Encoder12_EXTI_Callback(uint32 event, void *ptr)
@@ -83,7 +83,7 @@ void TIM_Encoder8_Init(void)
  * 函 数 名：TIM_Encoder12_GetCount
  * 功    能：读取 Motor1 编码器软件计数值
  ********************************************************************************************************************/
-int16 TIM_Encoder12_GetCount(void)
+int32 TIM_Encoder12_GetCount(void)
 {
     return s_encoder12_count;
 }
@@ -100,9 +100,9 @@ void TIM_Encoder12_ClearCount(void)
 /*********************************************************************************************************************
  * 函 数 名：TIM_Encoder8_GetCount
  ********************************************************************************************************************/
-int16 TIM_Encoder8_GetCount(void)
+int32 TIM_Encoder8_GetCount(void)
 {
-    return encoder_get_count(TIM_G8);
+    return (int32)encoder_get_count(TIM_G8);
 }
 
 /*********************************************************************************************************************
@@ -117,10 +117,10 @@ void TIM_Encoder8_ClearCount(void)
  * 函 数 名：TIM_Encoder12_GetDelta
  * 功    能：读取 Motor1 编码器增量（自上次调用以来的变化量）
  ********************************************************************************************************************/
-int16 TIM_Encoder12_GetDelta(void)
+int32 TIM_Encoder12_GetDelta(void)
 {
-    int16 cur   = s_encoder12_count;
-    int16 delta = cur - s_encoder12_last;
+    int32 cur   = s_encoder12_count;
+    int32 delta = cur - s_encoder12_last;
     s_encoder12_last = cur;
     return delta;
 }
@@ -128,10 +128,10 @@ int16 TIM_Encoder12_GetDelta(void)
 /*********************************************************************************************************************
  * 函 数 名：TIM_Encoder8_GetDelta
  ********************************************************************************************************************/
-int16 TIM_Encoder8_GetDelta(void)
+int32 TIM_Encoder8_GetDelta(void)
 {
-    int16 cur   = encoder_get_count(TIM_G8);
-    int16 delta = cur - s_encoder8_last;
+    int32 cur   = (int32)encoder_get_count(TIM_G8);
+    int32 delta = cur - s_encoder8_last;
     s_encoder8_last = cur;
     return delta;
 }

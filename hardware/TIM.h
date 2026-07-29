@@ -35,15 +35,15 @@
 void TIM_Encoder12_Init(void);  /* 初始化 Motor1 编码器（PA25/PA14 软件正交解码） */
 void TIM_Encoder8_Init(void);   /* 初始化 Motor2 编码器（TIMG8 硬件 QEI） */
 
-/* 编码器计数值读取与清零 */
-int16 TIM_Encoder12_GetCount(void);
+/* 编码器计数值读取与清零（int32 避免 16 位溢出，与 CCS 工程一致） */
+int32 TIM_Encoder12_GetCount(void);
 void  TIM_Encoder12_ClearCount(void);
 
-int16 TIM_Encoder8_GetCount(void);
+int32 TIM_Encoder8_GetCount(void);
 void  TIM_Encoder8_ClearCount(void);
 
 /* 自动增量读取（调用后自动更新基准，适合速度环周期读取） */
-int16 TIM_Encoder12_GetDelta(void);
-int16 TIM_Encoder8_GetDelta(void);
+int32 TIM_Encoder12_GetDelta(void);
+int32 TIM_Encoder8_GetDelta(void);
 
 #endif

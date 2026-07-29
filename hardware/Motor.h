@@ -26,8 +26,8 @@
  *   Motor_Init();
  *   Motor1_SetSpeed(5000);          // Motor1 以50%占空比正转
  *   Motor2_SetSpeed(-3000);         // Motor2 以30%占空比反转
- *   int16 pos1 = Motor1_GetPosition();  // 读取Motor1编码器位置
- *   int16 spd2 = Motor2_GetSpeed();     // 读取Motor2速度(脉冲增量)
+ *   int32 pos1 = Motor1_GetPosition();  // 读取Motor1编码器位置
+ *   int32 spd2 = Motor2_GetSpeed();     // 读取Motor2速度(脉冲增量)
  ********************************************************************************************************************/
 
 #ifndef __MOTOR_H
@@ -49,14 +49,14 @@ void Motor2_SetSpeed(int16 speed);
 void Motor_SetSpeed(int16 speed1, int16 speed2);     /* 同时设置两路电机速度 */
 
 /* ---- 编码器位置读取 ---- */
-int16 Motor1_GetPosition(void);                      /* 读取Motor1编码器当前计数值（位置） */
-int16 Motor2_GetPosition(void);                      /* 读取Motor2编码器当前计数值（位置） */
+int32 Motor1_GetPosition(void);                      /* 读取Motor1编码器当前计数值（位置） */
+int32 Motor2_GetPosition(void);                      /* 读取Motor2编码器当前计数值（位置） */
 void  Motor1_ClearPosition(void);                    /* 清零Motor1编码器位置 */
 void  Motor2_ClearPosition(void);                    /* 清零Motor2编码器位置 */
 
 /* ---- 编码器速度读取（增量，适合周期速度环）---- */
-int16 Motor1_GetSpeed(void);                         /* 读取Motor1编码器增量（上次调用至今的变化量） */
-int16 Motor2_GetSpeed(void);                         /* 读取Motor2编码器增量 */
+int32 Motor1_GetSpeed(void);                         /* 读取Motor1编码器增量（上次调用至今的变化量） */
+int32 Motor2_GetSpeed(void);                         /* 读取Motor2编码器增量 */
 
 /* ---- 停止 ---- */
 void Motor_StopAll(void);                            /* 两路电机同时刹车 */
